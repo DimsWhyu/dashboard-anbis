@@ -654,23 +654,24 @@ with tab4:
     with c1:
         # Violin / box
         fig = go.Figure()
-        # Replace the existing fig.add_trace block in Tab 4 (around line 659)
-    for ch, color in [("Online", "99, 102, 241"), ("In-Store", "236, 72, 153")]:
-        vals = order_val[order_val["Channel"] == ch]["OrderValue"].clip(upper=8000)
-        fig.add_trace(go.Violin(
-            y=vals, 
-            name=ch,
-            box_visible=True, 
-            meanline_visible=True,
-            fillcolor=f"rgba({color}, 0.3)",  # Correct way to set 30% opacity
-            line_color=f"rgb({color})",
-            opacity=0.8,
-            points=False,
-            hoverinfo="y+name"
-        ))
+        
+        # PERBAIKAN INDENTASI DI SINI
+        for ch, color in [("Online", "99, 102, 241"), ("In-Store", "236, 72, 153")]:
+            vals = order_val[order_val["Channel"] == ch]["OrderValue"].clip(upper=8000)
+            fig.add_trace(go.Violin(
+                y=vals, 
+                name=ch,
+                box_visible=True, 
+                meanline_visible=True,
+                fillcolor=f"rgba({color}, 0.3)",
+                line_color=f"rgb({color})",
+                opacity=0.8,
+                points=False,
+                hoverinfo="y+name"
+            ))
         apply_theme(fig)
         fig.update_layout(title="Order Value Distribution (clipped @$8K)",
-                        yaxis_title="Order Value (USD)", violinmode="overlay")
+                          yaxis_title="Order Value (USD)", violinmode="overlay")
         st.plotly_chart(fig, use_container_width=True)
 
     with c2:
@@ -707,21 +708,21 @@ with tab4:
 
     with c4:
         # AOV by category & channel
+        # PERBAIKAN INDENTASI DI SINI
         # 1. Calculate Revenue by Group
         rev_by_group = dff.groupby(["Category", "Channel"])["Revenue_USD"].sum()
 
-
-# 2. Calculate Unique Orders by Group
+        # 2. Calculate Unique Orders by Group
         orders_by_group = dff.groupby(["Category", "Channel"])["Order Number"].nunique()
 
-# 3. Divide and reset index to turn it into a clean DataFrame
+        # 3. Divide and reset index to turn it into a clean DataFrame
         aov_cat = (rev_by_group / orders_by_group).reset_index(name="AOV")
 
-# Now your px.bar call will work because "AOV" is an actual column name
+        # Now your px.bar call will work because "AOV" is an actual column name
         fig = px.bar(aov_cat, x="Category", y="AOV", color="Channel", barmode="group",
-                    color_discrete_map={"Online":"#6366f1","In-Store":"#ec4899"},
-                    labels={"AOV":"AOV (USD)","Category":""},
-                    hover_data={"AOV":":.2f"})
+                     color_discrete_map={"Online":"#6366f1","In-Store":"#ec4899"},
+                     labels={"AOV":"AOV (USD)","Category":""},
+                     hover_data={"AOV":":.2f"})
         apply_theme(fig)
         fig.update_layout(title="AOV by Category & Channel",
                           xaxis_tickangle=-35, legend=dict(orientation="h", y=1.1))
