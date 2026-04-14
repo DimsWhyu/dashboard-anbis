@@ -1,10 +1,3 @@
-"""
-╔══════════════════════════════════════════════╗
-║   GLOBAL ELECTRONICS RETAILER — DASHBOARD   ║
-║   Jalankan: streamlit run dashboard.py       ║
-╚══════════════════════════════════════════════╝
-"""
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -14,7 +7,6 @@ from plotly.subplots import make_subplots
 import warnings
 warnings.filterwarnings("ignore")
 
-# ─── PAGE CONFIG ────────────────────────────────────────
 st.set_page_config(
     page_title="Global Electronics Dashboard",
     page_icon="⚡",
@@ -22,7 +14,6 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ─── CUSTOM CSS ─────────────────────────────────────────
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
@@ -144,7 +135,6 @@ hr { border-color: rgba(255,255,255,0.06) !important; }
 </style>
 """, unsafe_allow_html=True)
 
-# ─── PLOTLY THEME ────────────────────────────────────────
 PLOTLY_LAYOUT = dict(
     paper_bgcolor="rgba(0,0,0,0)",
     plot_bgcolor="rgba(0,0,0,0)",
@@ -162,7 +152,6 @@ def apply_theme(fig, height=380):
     fig.update_yaxes(**GRID)
     return fig
 
-# ─── LOAD & CACHE DATA ───────────────────────────────────
 @st.cache_data(show_spinner="⚡ Loading dataset...")
 def load_data():
     import os
@@ -239,7 +228,6 @@ def load_data():
 
 df = load_data()
 
-# ─── SIDEBAR ────────────────────────────────────────────
 with st.sidebar:
     st.markdown("""
     <div class="logo-block">
@@ -277,7 +265,6 @@ with st.sidebar:
     </div>
     """, unsafe_allow_html=True)
 
-# ─── FILTER DATA ─────────────────────────────────────────
 mask = (
     df["Year"].isin(sel_years) &
     df["Category"].isin(sel_cats) &
@@ -287,7 +274,6 @@ if sel_countries:
     mask &= df["Customer_Country"].isin(sel_countries)
 dff = df[mask].copy()
 
-# ─── HEADER ─────────────────────────────────────────────
 st.markdown("""
 <h1 style='font-family:DM Serif Display,serif;font-size:2.4rem;color:#f0f2ff;margin:0 0 4px 0;letter-spacing:-1px;'>
     Global Electronics Retailer
@@ -297,7 +283,6 @@ st.markdown("""
 </p>
 """, unsafe_allow_html=True)
 
-# ─── KPI ROW ─────────────────────────────────────────────
 total_rev    = dff["Revenue_USD"].sum()
 total_profit = dff["Profit_USD"].sum()
 total_orders = dff["Order Number"].nunique()
@@ -315,7 +300,6 @@ k6.metric("💹 Profit Margin",    f"{margin_pct:.1f}%")
 
 st.markdown("<br>", unsafe_allow_html=True)
 
-# ─── TABS ────────────────────────────────────────────────
 tab1, tab2, tab3, tab4 = st.tabs([
     "📦  Products & Customers",
     "📅  Trends & Seasonality",
@@ -323,9 +307,7 @@ tab1, tab2, tab3, tab4 = st.tabs([
     "🏪  Online vs In-Store",
 ])
 
-# ════════════════════════════════════════════════════════
 # TAB 1 — Products & Customers
-# ════════════════════════════════════════════════════════
 with tab1:
     st.markdown('<div class="section-title">Products & Customers</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">What does the company sell? Where are customers?</div>', unsafe_allow_html=True)
@@ -411,9 +393,7 @@ with tab1:
                           xaxis_title="Revenue (USD M)", yaxis_title="")
         st.plotly_chart(fig, use_container_width=True)
 
-# ════════════════════════════════════════════════════════
 # TAB 2 — Trends & Seasonality
-# ════════════════════════════════════════════════════════
 with tab2:
     st.markdown('<div class="section-title">Trends & Seasonality</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">Order volume and revenue patterns over time</div>', unsafe_allow_html=True)
@@ -528,9 +508,7 @@ with tab2:
         fig.update_layout(title="YoY Revenue Growth (%)", xaxis_title="", yaxis_title="%")
         st.plotly_chart(fig, use_container_width=True)
 
-# ════════════════════════════════════════════════════════
 # TAB 3 — Delivery Analysis
-# ════════════════════════════════════════════════════════
 with tab3:
     st.markdown('<div class="section-title">Delivery Analysis</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">How long does delivery take? Has it improved?</div>', unsafe_allow_html=True)
@@ -627,9 +605,7 @@ with tab3:
                           xaxis_title="Days", yaxis_title="")
         st.plotly_chart(fig, use_container_width=True)
 
-# ════════════════════════════════════════════════════════
 # TAB 4 — Online vs In-Store
-# ════════════════════════════════════════════════════════
 with tab4:
     st.markdown('<div class="section-title">Online vs In-Store</div>', unsafe_allow_html=True)
     st.markdown('<div class="section-sub">Average Order Value and channel performance comparison</div>', unsafe_allow_html=True)
@@ -746,7 +722,6 @@ with tab4:
     summary_df["Profit_Margin"] = summary_df["Profit_Margin"].apply(lambda x: f"{x}%")
     st.dataframe(summary_df, use_container_width=True)
 
-# ─── FOOTER ─────────────────────────────────────────────
 st.markdown("---")
 st.markdown("""
 <div style='text-align:center;color:#333a52;font-size:11px;font-family:DM Mono,monospace;padding:12px 0'>
